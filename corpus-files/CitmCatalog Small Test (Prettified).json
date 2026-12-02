@@ -2,33 +2,13 @@
   "areaNames": {
     "205705993": "Arrière-scène central",
     "205705994": "1er balcon central",
-    "205705995": "2ème balcon bergerie cour",
-    "205706001": "Arrière-scène cour"
+    "205705995": "2ème balcon bergerie cour"
   },
   "audienceSubCategoryNames": {
     "337100890": "Abonné"
   },
   "blockNames": {},
   "events": {
-    "138586349": {
-      "description": null,
-      "id": 138586349,
-      "logo": "/images/UE0AAAAACEKo7QAAAAZDSVRN",
-      "name": "Berliner Philharmoniker",
-      "subTopicIds": [
-        337184268,
-        337184288,
-        337184283,
-        337184275
-      ],
-      "subjectCode": null,
-      "subtitle": null,
-      "topicIds": [
-        324846099,
-        107888604,
-        324846100
-      ]
-    },
     "138586341": {
       "description": null,
       "id": 138586341,
@@ -63,16 +43,15 @@
         324846100
       ]
     },
-    "138586973": {
+    "138586349": {
       "description": null,
-      "id": 138586973,
-      "logo": null,
-      "name": "Orchestre National de Lyon",
+      "id": 138586349,
+      "logo": "/images/UE0AAAAACEKo7QAAAAZDSVRN",
+      "name": "Berliner Philharmoniker",
       "subTopicIds": [
-        337184298,
         337184268,
-        337184283,
-        337184292
+        337184288,
+        337184283
       ],
       "subjectCode": null,
       "subtitle": null,
@@ -115,10 +94,6 @@
             {
               "areaId": 205705994,
               "blockIds": []
-            },
-            {
-              "areaId": 205706006,
-              "blockIds": []
             }
           ],
           "seatCategoryId": 338937295
@@ -135,10 +110,6 @@
             },
             {
               "areaId": 205705994,
-              "blockIds": []
-            },
-            {
-              "areaId": 205706006,
               "blockIds": []
             }
           ],
@@ -180,10 +151,6 @@
             {
               "areaId": 205705994,
               "blockIds": []
-            },
-            {
-              "areaId": 205706006,
-              "blockIds": []
             }
           ],
           "seatCategoryId": 338937295
@@ -200,10 +167,6 @@
             },
             {
               "areaId": 205706005,
-              "blockIds": []
-            },
-            {
-              "areaId": 205706004,
               "blockIds": []
             }
           ],
@@ -245,10 +208,6 @@
             {
               "areaId": 205705994,
               "blockIds": []
-            },
-            {
-              "areaId": 205706006,
-              "blockIds": []
             }
           ],
           "seatCategoryId": 338937295
@@ -266,10 +225,6 @@
             {
               "areaId": 205706005,
               "blockIds": []
-            },
-            {
-              "areaId": 205706004,
-              "blockIds": []
             }
           ],
           "seatCategoryId": 338937296
@@ -278,133 +233,14 @@
       "seatMapImage": null,
       "start": 1373220000000,
       "venueCode": "PLEYEL_PLEYEL"
-    },
-    {
-      "eventId": 138586345,
-      "id": 138586347,
-      "logo": "/images/UE0AAAAACEKo6QAAAAZDSVRN",
-      "name": null,
-      "prices": [
-        {
-          "amount": 152000,
-          "audienceSubCategoryId": 337100890,
-          "seatCategoryId": 338937284
-        },
-        {
-          "amount": 104500,
-          "audienceSubCategoryId": 337100890,
-          "seatCategoryId": 338937285
-        },
-        {
-          "amount": 76000,
-          "audienceSubCategoryId": 337100890,
-          "seatCategoryId": 338937287
-        },
-        {
-          "amount": 52250,
-          "audienceSubCategoryId": 337100890,
-          "seatCategoryId": 338937288
-        }
-      ],
-      "seatCategories": [
-        {
-          "areas": [
-            {
-              "areaId": 205705994,
-              "blockIds": []
-            },
-            {
-              "areaId": 205706006,
-              "blockIds": []
-            },
-            {
-              "areaId": 205706005,
-              "blockIds": []
-            },
-            {
-              "areaId": 205706007,
-              "blockIds": []
-            }
-          ],
-          "seatCategoryId": 338937284
-        },
-        {
-          "areas": [
-            {
-              "areaId": 205705999,
-              "blockIds": []
-            },
-            {
-              "areaId": 205705998,
-              "blockIds": []
-            },
-            {
-              "areaId": 205705994,
-              "blockIds": []
-            },
-            {
-              "areaId": 205706006,
-              "blockIds": []
-            }
-          ],
-          "seatCategoryId": 338937285
-        },
-        {
-          "areas": [
-            {
-              "areaId": 205705998,
-              "blockIds": []
-            },
-            {
-              "areaId": 205705994,
-              "blockIds": []
-            },
-            {
-              "areaId": 205706006,
-              "blockIds": []
-            },
-            {
-              "areaId": 205706005,
-              "blockIds": []
-            }
-          ],
-          "seatCategoryId": 338937287
-        },
-        {
-          "areas": [
-            {
-              "areaId": 205705994,
-              "blockIds": []
-            },
-            {
-              "areaId": 205706006,
-              "blockIds": []
-            },
-            {
-              "areaId": 205706005,
-              "blockIds": []
-            },
-            {
-              "areaId": 205706004,
-              "blockIds": []
-            }
-          ],
-          "seatCategoryId": 338937288
-        }
-      ],
-      "seatMapImage": null,
-      "start": 1377972000000,
-      "venueCode": "PLEYEL_PLEYEL"
     }
   ],
   "seatCategoryNames": {
-    "342752792": "catétgorie unique",
-    "341264869": "3ème catégorie",
-    "338937240": "5ème catégorie",
-    "338937284": "1ère catégorie"
+    "338937235": "1ère catégorie",
+    "338937236": "2ème catégorie",
+    "338937238": "3ème catégorie"
   },
   "subTopicNames": {
-    "337184279": "Musique du monde",
     "337184262": "Musique amplifiée",
     "337184263": "Musique baroque",
     "337184267": "Ciné-concert"
@@ -413,8 +249,7 @@
   "topicNames": {
     "107888604": "Activité",
     "324846098": "Type de public",
-    "324846099": "Genre",
-    "324846100": "Formations musicales"
+    "324846099": "Genre"
   },
   "topicSubTopics": {
     "107888604": [
@@ -427,14 +262,7 @@
     "324846099": [
       337184268,
       337184288,
-      337184284,
-      337184263
-    ],
-    "324846100": [
-      337184275,
-      337184262,
-      337184292,
-      337184273
+      337184284
     ]
   },
   "venueNames": {
