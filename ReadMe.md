@@ -17,6 +17,14 @@ git commit -m "Pin Jsonifier-Data to <commit-hash>"
 
 The last two commands record the pinned commit in your repository. Without them, the submodule pointer stays at whatever commit was checked out when it was added.
 
+A plain `git clone` of your repository leaves the submodule folder empty. Fill it in after cloning:
+
+```sh
+git submodule update --init
+```
+
+Or clone with `git clone --recurse-submodules` to do both at once.
+
 To move to a newer commit later:
 
 ```sh
@@ -54,7 +62,7 @@ Many filenames contain spaces and parentheses (for example `Canada Test (Minifie
 
 | Folder | Contents |
 | --- | --- |
-| `corpus-files/` | Benchmark documents and single-type tests (see below). |
+| `corpus-files/` | Benchmark documents, streaming-only files, single-type tests and the minify and prettify inputs (see below). |
 | `corpus-files/package_json/` | Real-world `package.json` files for the package.json parsing benchmarks. `Sources.md` lists where each one came from and its license. |
 | `unit-tests/fast_float_corpus/` | Plain-text (not JSON) number lists for float parsing, one value per line: `canada.txt` (full-precision coordinates), `canada_short.txt` (the same coordinates at two decimals), `mesh.txt` (mesh vertex data) and `contrived.txt` (edge cases around 2^53, the largest double, the smallest subnormal, and mantissas hundreds of digits long). |
 | `unit-tests/JSONTestSuite/test_parsing/` | The JSONTestSuite parsing cases: `y_` must parse, `n_` must fail, `i_` is implementation defined. |
@@ -86,15 +94,45 @@ Each comes in some or all of these variants:
 - **Small**: every array (and every map keyed by IDs or names) cut to its first few entries, so the minified document fits within 5 KiB. It also comes in Minified and Prettified forms.
 - **Stream**: the document's main record collection, one minified record each, joined by commas (Comma-Separated) or one per line (NDJSON).
 
-The Mesh document has no Stream variant, since it has no record collection. Mesh, Semantic Scholar and Update Center come from the [simdjson-data](https://github.com/simdjson/simdjson-data) collection and keep the key order of their source files.
+Canada, Discord, Github Events, Marine IK and Mesh have no Stream variant. See [Where the files come from](#where-the-files-come-from) for the source of each document.
+
+### Streaming-only files in `corpus-files/`
+
+These are used only by the streaming benchmarks and have no Minified, Prettified or Small forms:
+
+- **Amazon Cellphones**: `Amazon Cellphones Test (NDJSON).ndjson`, the `amazon_cellphones.ndjson` file from [simdjson-data](https://github.com/simdjson/simdjson-data). It has 793 lines, each a 9-element array; the first line holds the column names. It comes as NDJSON only.
+- **Stream Formats**: 64 generated records with `id`, `name`, `payload` and `flag` fields, in a Small version (16-byte payloads) and a Large version (4096-byte payloads). Each comes as Comma-Separated and NDJSON.
 
 ### Single-type tests in `corpus-files/`
 
-Bool, Double, Int64, Uint64, String, Minify and Prettify.
+Bool, Double, Int64, Uint64 and String.
+
+### Minify and prettify inputs in `corpus-files/`
+
+- **Minify**: `Minify Test.json`, a prettified document to be minified.
+- **Prettify**: `Prettify Test.json`, a minified document to be prettified.
+
+### Where the files come from
+
+Every benchmark document except Discord comes from the [simdjson-data](https://github.com/simdjson/simdjson-data) repository, and so do Amazon Cellphones, the minify and prettify inputs, and the JSONTestSuite and JSON_checker cases. The Minified, Prettified, Small and Stream variants are derived from those source documents.
+
+These files do not come from simdjson-data:
+
+- The Discord documents.
+- The `package.json` files (see `corpus-files/package_json/Sources.md`).
+- The generated Stream Formats files.
+- The single-type tests.
+- The number lists in `unit-tests/fast_float_corpus/`.
+- The documents in `unit-tests/round_trip/`.
 
 ### Round-trip expectations
 
-Files in `unit-tests/round_trip/` that contain floating-point numbers only round-trip byte for byte if the serializer writes the shortest representation that parses back to the same double. A serializer that uses a fixed precision will fail these files even if every value is correct.
+Files in `unit-tests/round_trip/` that contain floating-point numbers only round-trip byte for byte if the serializer meets both of these conditions:
+
+- **Digits**: it writes the shortest digits that parse back to the same double. A serializer that uses a fixed precision will fail.
+- **Notation**: it writes those digits in the same form as the file. `100000` and `1e5` are the same value with the same shortest digits, but different bytes. These files expect `0.0` and `-0.0` rather than `0` and `-0`, and exponents without a plus sign (`1.7976931348623157e308`, not `1.7976931348623157e+308`).
+
+A serializer that misses either one will fail these files even if every value is correct.
 
 ## Duplicates and `aliases.json`
 
